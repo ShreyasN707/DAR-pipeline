@@ -17,5 +17,10 @@ else
     echo "SAM model already exists at $MODEL_DIR/sam2.1_t.pt"
 fi
 
-echo "Starting DAR backend on http://localhost:8000 (conda env: ml)"
-conda run -n ml uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+if command -v conda &> /dev/null; then
+    echo "Starting DAR backend on http://localhost:8000 (conda env: ml)"
+    conda run -n ml uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}
+else
+    echo "Starting DAR backend on http://0.0.0.0:${PORT:-8000} (Render Native)"
+    uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}
+fi
