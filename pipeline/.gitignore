@@ -6,4 +6,5 @@ modules/__pycache__/warp.cpython-310.pyc*.pt
 __pycache__/
 /video_frames
 /video_output
-/video_input*.pt
+/video_input
+sam2.1_l.pt
