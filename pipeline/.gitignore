@@ -7,4 +7,4 @@ __pycache__/
 /video_frames
 /video_output
 /video_input
-sam2.1_l.pt
+*.pt
