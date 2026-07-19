@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: dar-backend
+    env: python
+    plan: starter          # upgrade to starter-plus for more RAM, or GPU instance for speed
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PIPELINE_DIR
+        value: /opt/render/project/src/pipeline
+      - key: UPLOAD_DIR
+        value: /tmp/dar_jobs
+      - key: MAX_UPLOAD_MB
+        value: "500"
+      - key: JOB_TTL_SECONDS
+        value: "600"
+      # CORS_ORIGINS: set to your Vercel frontend URL in the Render dashboard
+      # e.g. https://dar-frontend.vercel.app
+      - key: CORS_ORIGINS
+        value: '["*"]'
+      # MODEL weights — place best.pt and sam2.1_t.pt (Tiny) or sam2.1_b.pt (Base) 
+      # in your Render persistent disk mounted at /data/models to save RAM.
+      # The Large model (sam2.1_l.pt) may cause Out-Of-Memory errors on standard instances.
+      - key: MODEL_PATH
+        value: best.pt
+      - key: SAM_PATH
+        value: sam2.1_t.pt
+    disk:
+      name: model-weights
+      mountPath: /data/models
+      sizeGB: 10

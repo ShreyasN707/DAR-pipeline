@@ -1,0 +1,9 @@
+modules/__pycache__/blend.cpython-310.pyc
+modules/__pycache__/geometry.cpython-310.pyc
+modules/__pycache__/loader.cpython-310.pyc
+modules/__pycache__/processor.cpython-310.pyc
+modules/__pycache__/warp.cpython-310.pyc*.pt
+__pycache__/
+/video_frames
+/video_output
+/video_input*.pt
