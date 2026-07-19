@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     MAX_UPLOAD_MB: int = 500
     CORS_ORIGINS: list[str] = ["*"]
     MODEL_PATH: str = "best.pt"
-    SAM_PATH: str = "sam2.1_l.pt"
+    SAM_PATH: str = "sam2.1_t.pt"
     JOB_TTL_SECONDS: int = 600
 
     class Config:
