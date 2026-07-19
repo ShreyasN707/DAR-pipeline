@@ -6,7 +6,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
 # Download the SAM Tiny model if it doesn't exist
-SAM_URL="https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_t.pt"
+SAM_URL="https://github.com/ultralytics/assets/releases/download/v8.4.0/sam2.1_t.pt"
 MODEL_DIR="${PIPELINE_DIR:-$SCRIPT_DIR/pipeline}"
 mkdir -p "$MODEL_DIR"
 
